@@ -87,6 +87,28 @@ footer b{color:#0c1a30}
 <label>Curie (Ci)</label><input id="ci" type="number" value="1" step="any">
 <label>Becquerel (Bq)</label><input id="bq" type="number" value="37000000000" step="any">
 </section></div>
+
+<section class="card" style="margin-top:28px"><h2>Carbon dating — how old is the fossil?</h2>
+<p class="steps">Carbon has two isotopes, C-12 and C-14. A fixed proportion of C-14 exists in the atmosphere and passes into plants and animals, so every living body holds the same C-14/C-12 ratio. When an organism dies, no new carbon enters, and the C-14 decays with a half-life of <b>5730 years</b>. Measuring how much C-14 remains tells us when it died. If half remains, the fossil is 5730 years old; if one quarter remains, it is 11460 years old. The method works up to about 50,000–60,000 years; for older fossils, isotopes with longer half-lives are used, such as potassium-argon (half-life 1.3 billion years).</p>
+<label>C-14 remaining (%)</label>
+<input id="c14pct" type="range" min="1" max="100" value="50" style="padding:0;border:0">
+<div class="eq" id="c14out">50% remaining → about 5,730 years old</div>
+<div class="row"><div><label>Or enter the age (years)</label><input id="c14age" type="number" min="0" max="100000" value="5730"></div>
+<div><label>C-14 remaining</label><input id="c14rem" type="text" readonly value="50.0%"></div></div>
+<p class="steps" id="c14note"></p>
+</section>
+<script>
+(function(){var pct=document.getElementById('c14pct'),out=document.getElementById('c14out'),age=document.getElementById('c14age'),rem=document.getElementById('c14rem'),note=document.getElementById('c14note'),HL=5730;
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function fromPct(){var f=pct.value/100,a=-HL*Math.log(f)/Math.log(2);
+out.textContent=pct.value+'% remaining → about '+fmt(a)+' years old';age.value=Math.round(a);rem.value=pct.value+'.0%';
+note.textContent=a>60000?'Beyond about 60,000 years carbon dating is no longer reliable — potassium-argon dating is used instead.':''}
+function fromAge(){var a=+age.value||0,f=Math.pow(0.5,a/HL)*100;rem.value=f.toFixed(1)+'%';
+pct.value=Math.max(1,Math.min(100,Math.round(f)));
+out.textContent=f.toFixed(1)+'% remaining → about '+fmt(a)+' years old';
+note.textContent=a>60000?'Beyond about 60,000 years carbon dating is no longer reliable — potassium-argon dating is used instead.':''}
+pct.oninput=fromPct;age.oninput=fromAge;fromPct()})();
+</script>
 </main>
 <footer>Developed by Saif Ur Rehman SST (M/P) · Nuclear Decay Simulator · For students of Physics</footer>
 <script>
