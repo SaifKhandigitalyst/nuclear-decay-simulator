@@ -52,6 +52,16 @@ footer b{color:#0c1a30}
 .quizopt:hover{border-color:#0c1a30}
 .quizopt.right{border-color:#1c8a4a;background:#e9f5ec}
 .quizopt.wrong{border-color:#b03a2e;background:#fbeeec}
+
+@media(max-width:560px){
+ header{padding:38px 16px 32px} main{padding:24px 12px 44px}
+ .card{padding:20px 16px} canvas{height:280px}
+ .decays button{font-size:15px;padding:14px 4px}
+ .controls{flex-direction:column}
+ .row{grid-template-columns:1fr}
+ .counts b{font-size:22px}
+ #go{padding:16px;font-size:16px}
+}
 </style></head><body>
 <header><div class="wrap"><p class="kicker">Physics · Radioactivity · Unit 18</p><h1>Nuclear Decay Simulator</h1><p>Choose any atom, pick alpha, beta or gamma decay, and watch the nucleus change. See exactly which daughter element forms — with the full reaction equation, step by step.</p></div></header>
 <main>
