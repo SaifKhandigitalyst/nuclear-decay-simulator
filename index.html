@@ -53,6 +53,16 @@ footer b{color:#0c1a30}
 .quizopt.right{border-color:#1c8a4a;background:#e9f5ec}
 .quizopt.wrong{border-color:#b03a2e;background:#fbeeec}
 
+.tbl{width:100%;border-collapse:collapse;margin:16px 0;font-size:15.5px}
+.tbl th{background:#0c1a30;color:#f5f1e6;text-align:left;padding:11px 13px;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+.tbl td{padding:10px 13px;border-bottom:1px solid #e3dcc8}
+.tbl tr:nth-child(even) td{background:#faf7ef}
+.formula{font-family:Fraunces,Georgia,serif;font-size:clamp(20px,3.5vw,28px);text-align:center;padding:20px 12px;background:#0c1a30;color:#f5f1e6;margin:18px 0;line-height:1.6}
+.formula b{color:#c9a227}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.timeline div{border-top:3px solid #c9a227;background:#faf7ef;padding:16px}
+.timeline b{font-family:Fraunces,Georgia,serif;color:#0c1a30;font-size:19px;display:block;margin-bottom:6px}
+@media(max-width:700px){.timeline{grid-template-columns:1fr}.tbl{font-size:14px}.tbl td,.tbl th{padding:9px 8px}}
 @media(max-width:560px){
  header{padding:38px 16px 32px} main{padding:24px 12px 44px}
  .card{padding:20px 16px} canvas{height:280px}
@@ -119,6 +129,56 @@ out.textContent=f.toFixed(1)+'% remaining → about '+fmt(a)+' years old';
 note.textContent=a>60000?'Beyond about 60,000 years carbon dating is no longer reliable — potassium-argon dating is used instead.':''}
 pct.oninput=fromPct;age.oninput=fromAge;fromPct()})();
 </script>
+
+
+<section class="card" style="margin-top:28px"><h2>A short history of radioactivity</h2>
+<p class="steps">Radioactivity was discovered by accident — and then explained by some of the most determined scientists in history.</p>
+<div class="timeline">
+<div><b>1896 — Becquerel</b><p class="steps">French physicist <b>Henri Becquerel</b> found that uranium salts could fog a photographic plate even in complete darkness, with no sunlight to excite them. Something invisible was streaming out of the uranium itself.</p></div>
+<div><b>1898 — The Curies</b><p class="steps"><b>Marie and Pierre Curie</b> investigated this new radiation and discovered two new elements in pitchblende ore: <b>polonium</b> (named after Marie's homeland, Poland) and <b>radium</b>, far more radioactive than uranium.</p></div>
+<div><b>Why it matters</b><p class="steps">Their work showed that atoms are not unchangeable: an unstable nucleus can transform into a different element, releasing energy as it does so. That is exactly what this simulator lets you explore.</p></div>
+</div></section>
+
+<section class="card" style="margin-top:28px"><h2>Half-life — the clock inside every radioactive sample</h2>
+<p class="steps">We cannot say <i>which</i> nucleus will decay next, or exactly when — decay of a single nucleus is <b>random</b>. But each nucleus has the same constant probability of decaying in a given time, so a large sample behaves very predictably.</p>
+<p class="steps">The <b>half-life (T½)</b> of a radioisotope is the time taken for <b>half</b> of the undecayed nuclei in a sample to decay. Start with N₀ nuclei: after one half-life, N₀/2 remain; after another, half of those decay, leaving N₀/4; then N₀/8, and so on. The sample never quite reaches zero — it just keeps halving.</p>
+<p class="steps"><b>Example:</b> radium has a half-life of about <b>1,600 years</b>. If you start with 1 gram of radium-226, after 1,600 years about 0.5 g remains undecayed, and after another 1,600 years only about 0.25 g.</p>
+<div class="formula">N = (½)<sup>n</sup> N₀ &nbsp; where &nbsp; <b>n = Δt / T½</b></div>
+<p class="steps">Here N₀ is the starting number (or mass) of undecayed nuclei, N is what remains after time Δt, and n is simply <b>how many half-lives have passed</b>. The same formula works for mass, number of nuclei, or activity.</p>
+</section>
+
+<section class="card" style="margin-top:28px"><h2>Reading the half-life curve</h2>
+<p class="steps">Plot the amount remaining against time and you get a smooth curve that falls steeply at first, then ever more gently — it approaches zero but never touches it. Every equal step of one half-life halves whatever is left:</p>
+<table class="tbl"><tr><th>Half-lives passed (n)</th><th>Fraction remaining</th><th>Percentage remaining</th></tr>
+<tr><td>0</td><td>1</td><td>100%</td></tr>
+<tr><td>1</td><td>1/2</td><td>50%</td></tr>
+<tr><td>2</td><td>1/4</td><td>25%</td></tr>
+<tr><td>3</td><td>1/8</td><td>12.5%</td></tr>
+<tr><td>4</td><td>1/16</td><td>6.25%</td></tr></table>
+<p class="steps"><b>Exam tip:</b> first find n = Δt / T½, then halve that many times. If Δt is exactly 3 half-lives, the answer is (½)³ = 1/8 of the start — no calculator needed.</p>
+</section>
+
+<section class="card" style="margin-top:28px"><h2>Half-lives of common radioisotopes</h2>
+<p class="steps">Half-lives range from less than a billionth of a second to billions of years — which is why different isotopes suit different jobs, from medical scans to dating ancient rocks.</p>
+<table class="tbl"><tr><th>Radioisotope</th><th>Half-life (approx.)</th><th>Where you meet it</th></tr>
+<tr><td>Beryllium-8 (Be-8)</td><td>8 × 10⁻¹⁷ s</td><td>Decays almost instantly into two alpha particles</td></tr>
+<tr><td>Polonium-218 (Po-218)</td><td>3.0 minutes</td><td>Part of the uranium decay chain; radon daughter</td></tr>
+<tr><td>Iodine-131 (I-131)</td><td>8.04 days</td><td>Thyroid scans and treatment in hospitals</td></tr>
+<tr><td>Cobalt-60 (Co-60)</td><td>5.3 years</td><td>Gamma source for radiotherapy and sterilisation</td></tr>
+<tr><td>Radium-226 (Ra-226)</td><td>1,600 years</td><td>Discovered by the Curies; historical radiation source</td></tr>
+<tr><td>Carbon-14 (C-14)</td><td>5,730 years</td><td>Carbon dating of fossils and artefacts</td></tr>
+<tr><td>Uranium-235 (U-235)</td><td>7.04 × 10⁸ years</td><td>Fissile fuel in nuclear reactors</td></tr>
+<tr><td>Uranium-238 (U-238)</td><td>4.47 × 10⁹ years</td><td>Most common uranium isotope; rock dating</td></tr></table>
+</section>
+
+<section class="card" style="margin-top:28px"><h2>Worked example — polonium-218</h2>
+<div class="steps">
+<p><b>Question.</b> A sample contains 160 µg of polonium-218, whose half-life is 3.0 minutes. How much polonium-218 remains after 9.0 minutes?</p>
+<p><b>Step 1 — How many half-lives?</b> n = Δt / T½ = 9.0 / 3.0 = <b>3 half-lives</b>.</p>
+<p><b>Step 2 — Halve three times.</b> 160 µg → 80 µg (after 3 min) → 40 µg (after 6 min) → <b>20 µg</b> (after 9 min).</p>
+<p><b>Step 3 — Check with the formula.</b> N = (½)³ × 160 = 160 / 8 = <b>20 µg</b>. ✓</p>
+<p>So after 9.0 minutes, only <b>20 µg</b> of the original polonium-218 is left — the rest has decayed into daughter nuclei.</p>
+</div></section>
 
 <section class="card" style="margin-top:28px"><h2>Worked examples</h2>
 <div class="steps">
