@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nuclear Decay Simulator — Alpha, Beta &amp; Gamma Decay</title>
-<meta name="description" content="Interactive nuclear decay simulator for students. Choose any atom, apply alpha, beta or gamma decay, watch the nucleus change and see which daughter element forms, with the full reaction equation.">
+<meta name="description" content="Interactive nuclear decay simulator for students. Choose any atom, apply alpha, beta or gamma decay, watch the nucleus change and see which daughter element forms, with the full reaction equation, plus an animated half-life sample and live decay curve.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600;700&display=swap');
 *{box-sizing:border-box}
@@ -62,6 +62,16 @@ footer b{color:#0c1a30}
 .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
 .timeline div{border-top:3px solid #c9a227;background:#faf7ef;padding:16px}
 .timeline b{font-family:Fraunces,Georgia,serif;color:#0c1a30;font-size:19px;display:block;margin-bottom:6px}
+
+#hlcv{height:auto;aspect-ratio:1000/470}
+.hlcontrols{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.hlcontrols button,.hlcontrols select{flex:1;min-width:130px;padding:11px;border:1px solid #0c1a30;background:transparent;color:#0c1a30;border-radius:3px;cursor:pointer;font-weight:600;font-family:inherit;font-size:14px;width:auto}
+.hlcontrols button:hover{background:#0c1a30;color:#f5f1e6}
+.hlcounts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px;border:1px solid #ddd5c3}
+.hlcounts div{text-align:center;padding:13px 6px;background:#faf7ef;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5c6675}
+.hlcounts div+div{border-left:1px solid #ddd5c3}
+.hlcounts b{font-family:Fraunces,Georgia,serif;font-size:25px;display:block;color:#0c1a30;margin-top:4px;letter-spacing:0}
+@media(max-width:640px){.hlcounts{grid-template-columns:repeat(2,1fr)}.hlcounts div:nth-child(3){border-left:0}.hlcounts b{font-size:21px}}
 @media(max-width:700px){.timeline{grid-template-columns:1fr}.tbl{font-size:14px}.tbl td,.tbl th{padding:9px 8px}}
 @media(max-width:560px){
  header{padding:38px 16px 32px} main{padding:24px 12px 44px}
@@ -146,6 +156,170 @@ pct.oninput=fromPct;age.oninput=fromAge;fromPct()})();
 <div class="formula">N = (½)<sup>n</sup> N₀ &nbsp; where &nbsp; <b>n = Δt / T½</b></div>
 <p class="steps">Here N₀ is the starting number (or mass) of undecayed nuclei, N is what remains after time Δt, and n is simply <b>how many half-lives have passed</b>. The same formula works for mass, number of nuclei, or activity.</p>
 </section>
+
+
+<section class="card" style="margin-top:28px"><h2>Watch half-life happen — animated sample</h2>
+<p class="steps">This sample starts with <b>128 undecayed nuclei</b> (orange). Press play and watch: you cannot predict <i>which</i> nucleus decays next — that is random — but after every half-life, about <b>half of what was left</b> has decayed (faded blue). The curve on the right is drawn live as the sample decays.</p>
+<canvas id="hlcv" width="1000" height="470" role="img" aria-label="Animation of 128 nuclei decaying over five half-lives, with a live half-life curve"></canvas>
+<div class="hlcontrols">
+<button id="hlplay">▶ Play</button>
+<button id="hlreset">↻ Reset</button>
+<select id="hlspeed" aria-label="Animation speed">
+<option value="0.5">Speed: 0.5× (slow)</option>
+<option value="1" selected>Speed: 1×</option>
+<option value="2">Speed: 2×</option>
+<option value="4">Speed: 4× (fast)</option>
+</select>
+</div>
+<div class="hlcounts">
+<div>Time passed<b id="hltime">0.0 T½</b></div>
+<div>Remaining N<b id="hlremain">128</b></div>
+<div>Decayed<b id="hldecayed">0</b></div>
+<div>Fraction left<b id="hlfrac">N₀ · 100%</b></div>
+</div>
+<p class="steps" id="hlnote"><b>Try it:</b> pause exactly at 1 half-life — 64 nuclei remain (N₀/2). Pause again at 2 — only 32 (N₀/4). Each step halves what is left, never the original amount.</p>
+</section>
+
+
+<script>
+(function(){
+var cv=document.getElementById('hlcv');if(!cv)return;
+var ctx=cv.getContext('2d');
+var playBtn=document.getElementById('hlplay'),resetBtn=document.getElementById('hlreset'),speedSel=document.getElementById('hlspeed');
+var elTime=document.getElementById('hltime'),elRem=document.getElementById('hlremain'),elDec=document.getElementById('hldecayed'),elFrac=document.getElementById('hlfrac'),elNote=document.getElementById('hlnote');
+var TOTAL=128,MAXT=5,MS_PER_HALF=3200;
+var nuclei=[],simT=0,playing=false,lastTs=null,raf=null;
+function build(){
+  var idx=[];for(var i=0;i<TOTAL;i++)idx.push(i);
+  for(var i=TOTAL-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t;}
+  var decayAt=new Array(TOTAL).fill(99),pos=0,counts=[64,32,16,8,4];
+  counts.forEach(function(c,interval){
+    for(var k=0;k<c;k++){decayAt[idx[pos++]]=interval+0.04+Math.random()*0.92;}
+  });
+  nuclei=[];
+  for(var i=0;i<TOTAL;i++){
+    nuclei.push({col:i%16,row:Math.floor(i/16),decayAt:decayAt[i],phase:Math.random()*6.28});
+  }
+}
+function remainingAt(t){var n=0;for(var i=0;i<TOTAL;i++)if(nuclei[i].decayAt>t)n++;return n;}
+function fracLabel(rem){
+  var map={128:'N₀',64:'N₀/2',32:'N₀/4',16:'N₀/8',8:'N₀/16',4:'N₀/32'};
+  var pct=(rem/TOTAL*100);
+  var pctTxt=(pct%1===0?pct.toFixed(0):pct.toFixed(2).replace(/0$/,''))+'%';
+  return (map[rem]?map[rem]+' · ':'')+pctTxt;
+}
+function draw(now){
+  var W=1000,H=470;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#0c1a30';ctx.fillRect(0,0,W,H);
+  // --- left: nuclei grid ---
+  ctx.fillStyle='#f5f1e6';ctx.font='700 19px Georgia';ctx.textAlign='left';
+  ctx.fillText('Sample of 128 nuclei',28,36);
+  ctx.font='13px system-ui';ctx.fillStyle='#b9c4d6';
+  ctx.fillText('Orange = undecayed   ·   Faded blue = decayed',28,58);
+  var gx=42,gy=92,dx=30,dy=38;
+  nuclei.forEach(function(n){
+    var x=gx+n.col*dx,y=gy+n.row*dy;
+    var alive=n.decayAt>simT;
+    var vib=playing?1.1:0.5;
+    x+=Math.sin(now/320+n.phase)*vib;y+=Math.cos(now/370+n.phase)*vib;
+    var since=simT-n.decayAt;
+    if(!alive&&since<0.16){ // decay flash ring
+      ctx.beginPath();ctx.arc(x,y,12+since*55,0,7);
+      ctx.strokeStyle='rgba(255,210,63,'+(0.9-since*5)+')';ctx.lineWidth=3;ctx.stroke();
+    }
+    ctx.beginPath();ctx.arc(x,y,11,0,7);
+    ctx.fillStyle=alive?'#e4572e':'rgba(62,124,177,0.38)';ctx.fill();
+    if(alive){
+      ctx.beginPath();ctx.arc(x-3.5,y-3.5,3.2,0,7);
+      ctx.fillStyle='rgba(255,255,255,0.75)';ctx.fill();
+    }
+  });
+  var rem=remainingAt(simT);
+  ctx.fillStyle='#c9a227';ctx.font='700 17px Georgia';
+  ctx.fillText('Remaining: '+rem+' of 128',28,438);
+  // --- right: live curve ---
+  var px=560,py=78,pw=400,ph=300;
+  ctx.fillStyle='#f5f1e6';ctx.font='700 19px Georgia';
+  ctx.fillText('Half-life curve (live)',px,36);
+  ctx.font='13px system-ui';ctx.fillStyle='#b9c4d6';
+  ctx.fillText('Dashed gold = theory   ·   White = this sample',px,58);
+  function X(t){return px+pw*t/MAXT;}
+  function Y(pct){return py+ph*(1-pct/100);}
+  // gridlines
+  [100,50,25,12.5,6.25,0].forEach(function(p){
+    ctx.beginPath();ctx.moveTo(px,Y(p));ctx.lineTo(px+pw,Y(p));
+    ctx.strokeStyle=p===0?'rgba(245,241,230,0.65)':'rgba(185,196,214,0.22)';
+    ctx.lineWidth=p===0?2:1;ctx.stroke();
+    ctx.fillStyle='#b9c4d6';ctx.font='12px system-ui';ctx.textAlign='right';
+    ctx.fillText(p+'%',px-7,Y(p)+4);
+  });
+  for(var t=0;t<=MAXT;t++){
+    ctx.beginPath();ctx.moveTo(X(t),py);ctx.lineTo(X(t),py+ph);
+    ctx.strokeStyle='rgba(185,196,214,0.16)';ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle='#b9c4d6';ctx.font='12px system-ui';ctx.textAlign='center';
+    ctx.fillText(t===0?'0':t+' T½',X(t),py+ph+20);
+    // halving markers on theory curve
+    var pct=Math.pow(0.5,t)*100;
+    ctx.beginPath();ctx.arc(X(t),Y(pct),4.5,0,7);
+    ctx.fillStyle='#c9a227';ctx.fill();
+  }
+  ctx.fillStyle='#b9c4d6';ctx.font='12px system-ui';ctx.textAlign='center';
+  ctx.fillText('Time (half-lives)',px+pw/2,py+ph+42);
+  ctx.save();ctx.translate(512,py+ph/2);ctx.rotate(-Math.PI/2);
+  ctx.fillText('% of sample remaining',0,0);ctx.restore();
+  // theory curve (dashed)
+  ctx.beginPath();ctx.setLineDash([6,6]);
+  for(var i=0;i<=120;i++){var tt=MAXT*i/120,yy=Y(Math.pow(0.5,tt)*100);
+    i===0?ctx.moveTo(X(tt),yy):ctx.lineTo(X(tt),yy);}
+  ctx.strokeStyle='#c9a227';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);
+  // actual live curve
+  if(simT>0){
+    ctx.beginPath();
+    var steps=Math.max(2,Math.round(simT*60));
+    for(var i=0;i<=steps;i++){var tt=simT*i/steps,yy=Y(remainingAt(tt)/TOTAL*100);
+      i===0?ctx.moveTo(X(tt),yy):ctx.lineTo(X(tt),yy);}
+    ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.stroke();
+  }
+  // live point + label
+  var livePct=rem/TOTAL*100;
+  ctx.beginPath();ctx.arc(X(simT),Y(livePct),7,0,7);
+  ctx.fillStyle='#ffd23f';ctx.fill();
+  ctx.strokeStyle='#0c1a30';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#ffd23f';ctx.font='700 15px system-ui';ctx.textAlign=simT>3.6?'right':'left';
+  ctx.fillText(rem+' left ('+(livePct%1===0?livePct.toFixed(0):livePct.toFixed(1))+'%)',
+    X(simT)+(simT>3.6?-12:12),Math.max(py+16,Y(livePct)-12));
+  // counters
+  elTime.textContent=simT.toFixed(1)+' T½';
+  elRem.textContent=rem;
+  elDec.textContent=TOTAL-rem;
+  elFrac.textContent=fracLabel(rem);
+}
+function frame(ts){
+  if(!playing)return;
+  if(lastTs===null)lastTs=ts;
+  var dt=ts-lastTs;lastTs=ts;
+  simT+=dt*parseFloat(speedSel.value)/MS_PER_HALF;
+  if(simT>=MAXT){simT=MAXT;playing=false;playBtn.textContent='↻ Replay';
+    elNote.innerHTML='<b>After 5 half-lives</b> only 4 of 128 nuclei remain (N₀/32 ≈ 3.1%). Notice the curve flattens — the sample keeps halving but never quite reaches zero. Press <b>Replay</b> to watch again: different nuclei will decay, but the halving pattern stays the same.';}
+  draw(ts);
+  if(playing)raf=requestAnimationFrame(frame);
+}
+playBtn.onclick=function(){
+  if(simT>=MAXT){build();simT=0;}
+  playing=!playing;lastTs=null;
+  playBtn.textContent=playing?'❚❚ Pause':'▶ Play';
+  if(playing)raf=requestAnimationFrame(frame);else{cancelAnimationFrame(raf);draw(performance.now());}
+};
+resetBtn.onclick=function(){
+  playing=false;cancelAnimationFrame(raf);simT=0;build();
+  playBtn.textContent='▶ Play';
+  elNote.innerHTML='<b>Try it:</b> pause exactly at 1 half-life — 64 nuclei remain (N₀/2). Pause again at 2 — only 32 (N₀/4). Each step halves what is left, never the original amount.';
+  draw(performance.now());
+};
+build();draw(0);
+})();
+</script>
 
 <section class="card" style="margin-top:28px"><h2>Reading the half-life curve</h2>
 <p class="steps">Plot the amount remaining against time and you get a smooth curve that falls steeply at first, then ever more gently — it approaches zero but never touches it. Every equal step of one half-life halves whatever is left:</p>
