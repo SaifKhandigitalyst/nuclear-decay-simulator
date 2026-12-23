@@ -82,9 +82,59 @@ footer b{color:#0c1a30}
  .counts b{font-size:22px}
  #go{padding:16px;font-size:16px}
 }
+
+/* Unit 18 additions */
+.u18-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.u18-nav a{font-size:13px;font-weight:700;color:#0c1a30;background:#fffdf8;border:1px solid #c8c0aa;border-radius:999px;padding:8px 14px;text-decoration:none}
+.u18-nav a:hover{background:#0c1a30;color:#f5f1e6}
+.u18-card{margin-top:28px;scroll-margin-top:16px}
+.u18-kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#b03a2e;font-weight:700;margin:0 0 8px}
+.u18-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.u18-grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+.u18-tile{border-top:3px solid #c9a227;background:#faf7ef;padding:18px;position:relative;overflow:hidden}
+.u18-tile h3{font-family:Fraunces,Georgia,serif;color:#0c1a30;margin:0 0 8px;font-size:20px}
+.u18-tile p{margin:0;line-height:1.65;color:#39445a;font-size:15px}
+.u18-icon{font-size:30px;line-height:1;display:block;margin-bottom:10px}
+.u18-tag{display:inline-block;background:#0c1a30;color:#c9a227;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-bottom:10px}
+.u18-btns{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.u18-btns button,.u18-play{font-family:inherit;font-weight:700;border:1px solid #0c1a30;background:transparent;color:#0c1a30;border-radius:999px;padding:10px 18px;cursor:pointer;font-size:15px}
+.u18-btns button:hover,.u18-play:hover{background:#0c1a30;color:#f5f1e6}
+.u18-btns button.on{background:#b03a2e;border-color:#b03a2e;color:#fff}
+.u18-split{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin-top:10px}
+.u18-stage{background:#0c1a30;border-radius:3px;padding:18px;color:#f5f1e6;text-align:center}
+.u18-stage svg{max-width:300px;width:100%;height:auto}
+.u18-fact{background:#faf7ef;border:1px solid #ddd5c3;padding:18px;line-height:1.7;color:#39445a}
+.u18-fact b{color:#0c1a30}
+.u18-stable{color:#1c8a4a;font-weight:700}.u18-radio{color:#b03a2e;font-weight:700}
+canvas.u18-canvas{height:auto;aspect-ratio:1000/420}
+canvas.u18-canvas-sm{height:auto;aspect-ratio:1000/320}
+.u18-meter{height:22px;background:#e8e1d0;border:1px solid #c8c0aa;margin:12px 0;overflow:hidden}
+.u18-meter i{display:block;height:100%;background:linear-gradient(90deg,#c9a227,#b03a2e);transition:width .25s}
+.u18-out{font-family:Fraunces,Georgia,serif;font-size:clamp(20px,3.4vw,28px);text-align:center;padding:18px 10px;background:#faf7ef;border:1px solid #ddd5c3;color:#0c1a30;line-height:1.5;margin-top:14px}
+.u18-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.u18-steps div{background:#faf7ef;border-top:3px solid #c9a227;padding:15px;line-height:1.6;color:#39445a;font-size:14.5px}
+.u18-steps b{display:block;font-family:Fraunces,Georgia,serif;color:#0c1a30;font-size:18px;margin-bottom:5px}
+.u18-arrow{text-align:center;font-size:26px;color:#c9a227}
+.u18-note{border-left:4px solid #c9a227;background:#faf7ef;padding:14px 16px;line-height:1.7;color:#39445a;margin:16px 0}
+.u18-warn{border-left-color:#b03a2e}
+details.u18-reveal{border:1px solid #ddd5c3;background:#faf7ef;padding:14px 16px;margin:12px 0;line-height:1.7;color:#39445a}
+details.u18-reveal summary{cursor:pointer;font-weight:700;color:#0c1a30}
+.u18-symbols{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.u18-symbols figure{margin:0;text-align:center;font-size:13px;color:#5c6675;max-width:190px;line-height:1.5}
+@keyframes u18pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes u18float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes u18rays{0%{opacity:.25}50%{opacity:1}100%{opacity:.25}}
+.u18-anim .u18-icon{animation:u18float 3.2s ease-in-out infinite}
+.u18-pulse{animation:u18pulse 1.8s ease-in-out infinite;transform-origin:center}
+.u18-rays{animation:u18rays 2s ease-in-out infinite}
+@media(max-width:860px){.u18-grid{grid-template-columns:1fr 1fr}.u18-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.u18-grid,.u18-grid2,.u18-split,.u18-steps{grid-template-columns:1fr}.u18-btns button{flex:1}}
+@media(prefers-reduced-motion:reduce){.u18-anim .u18-icon,.u18-pulse,.u18-rays{animation:none}.u18-meter i{transition:none}}
 </style></head><body>
 <header><div class="wrap"><p class="kicker">Physics · Radioactivity · Unit 18</p><h1>Nuclear Decay Simulator</h1><p>Choose any atom, pick alpha, beta or gamma decay, and watch the nucleus change. See exactly which daughter element forms — with the full reaction equation, step by step.</p></div></header>
 <main>
+<nav class="u18-nav" aria-label="Unit 18 topics">
+<a href="#radioisotopes">Radioisotopes</a><a href="#uses">Uses</a><a href="#dating">Radioactive dating</a><a href="#reactions">Nuclear reactions</a><a href="#fission">Fission</a><a href="#fusion">Fusion</a><a href="#background">Background radiation</a><a href="#safety">Hazards &amp; safety</a><a href="#assignment">Assignment 18.3</a></nav>
 <div class="grid">
 <section class="card"><h2><span class="no">1</span>Choose the parent atom</h2>
 <label>Element (all 118 elements)</label><select id="el"></select>
@@ -118,7 +168,7 @@ footer b{color:#0c1a30}
 <label>Becquerel (Bq)</label><input id="bq" type="number" value="37000000000" step="any">
 </section></div>
 
-<section class="card" style="margin-top:28px"><h2>Carbon dating — how old is the fossil?</h2>
+<section class="card" id="carbon-dating" style="margin-top:28px"><h2>Carbon dating — how old is the fossil?</h2>
 <p class="steps">Carbon has two isotopes, C-12 and C-14. A fixed proportion of C-14 exists in the atmosphere and passes into plants and animals, so every living body holds the same C-14/C-12 ratio. When an organism dies, no new carbon enters, and the C-14 decays with a half-life of <b>5730 years</b>. Measuring how much C-14 remains tells us when it died. If half remains, the fossil is 5730 years old; if one quarter remains, it is 11460 years old. The method works up to about 50,000–60,000 years; for older fossils, isotopes with longer half-lives are used, such as potassium-argon (half-life 1.3 billion years).</p>
 <label>C-14 remaining (%)</label>
 <input id="c14pct" type="range" min="1" max="100" value="50" style="padding:0;border:0">
@@ -363,12 +413,190 @@ build();draw(0);
 <p><b>Example 4 — Carbon dating.</b> A fossil holds one quarter (25%) of its original C-14. One half-life (5730 years) leaves 50%, a second leaves 25%, so the fossil is about 2 × 5730 = <b>11,460 years</b> old.</p>
 <p><b>Example 5 — Decay chain.</b> Uranium-238 alpha-decays to thorium-234, which beta-decays to protactinium-234, which beta-decays to uranium-234. Try it above with “Decay the daughter again”.</p>
 </div></section>
-</main>
+
+<!-- ===== Unit 18 (18.5–18.9) additions ===== -->
+<section class="card u18-card" id="radioisotopes">
+<p class="u18-kicker">18.5 · Radioisotopes</p>
+<h2>Same element, different neutrons</h2>
+<p class="steps"><b>Isotopes</b> are atoms of the same element: they always have the same number of protons, but different numbers of neutrons. Most isotopes sit quietly and never decay — these are <span class="u18-stable">stable</span>. A few have an unbalanced nucleus that breaks down and gives out radiation. Those are <span class="u18-radio">radioisotopes</span> (radioactive isotopes).</p>
+<p class="steps">Carbon is the perfect example. Every carbon nucleus has <b>6 protons</b> — that is what makes it carbon. Only the neutron count changes. Tap each isotope and look inside the nucleus:</p>
+<div class="u18-btns" id="isoBtns" role="group" aria-label="Choose a carbon isotope"></div>
+<div class="u18-split">
+<div class="u18-stage"><svg id="isoSvg" viewBox="0 0 300 300" role="img" aria-label="Drawing of the selected carbon nucleus"></svg>
+<p style="margin:6px 0 0"><span class="dot" style="background:#e4572e"></span>Proton (6, always) &nbsp; <span class="dot" style="background:#3e7cb1"></span>Neutron</p></div>
+<div class="u18-fact" id="isoFact"></div>
+</div>
+<div class="u18-note"><b>Easy way to remember:</b> protons decide <i>which element</i> it is. Neutrons decide <i>which isotope</i> — and whether it is stable or radioactive. Chemistry stays almost the same, because chemistry depends on protons and electrons; the nucleus is where the difference lives.</div>
+</section>
+
+<section class="card u18-card" id="uses">
+<p class="u18-kicker">18.5 · Uses of radioisotopes</p>
+<h2>Radiation put to work</h2>
+<p class="steps">A radioisotope is useful because we can <b>detect</b> its radiation from outside, or because that radiation can <b>kill germs and cancer cells</b>. The trick is choosing one with the right half-life: long enough to do the job, short enough to disappear afterwards.</p>
+<div class="u18-grid u18-anim">
+<div class="u18-tile"><span class="u18-icon">🍎</span><span class="u18-tag">Food</span><h3>Keeping food fresh</h3><p>Sealed food is passed through gamma rays. The rays kill bacteria and insects and slow down ripening, so fruit, spices and grain stay safe for much longer. The food itself does <b>not</b> become radioactive — the rays only pass through it.</p></div>
+<div class="u18-tile"><span class="u18-icon">💉</span><span class="u18-tag">Sterilising</span><h3>Clean medical tools</h3><p>Disposable syringes, gloves and dressings are sterilised with gamma radiation inside their sealed packets. Heat would melt the plastic; radiation kills every germ without opening the packet.</p></div>
+<div class="u18-tile"><span class="u18-icon">🌱</span><span class="u18-tag">Agriculture</span><h3>Tracing plant food</h3><p>A tiny amount of a radioisotope (a <b>tracer</b>) is mixed into fertiliser. Scientists follow its radiation with a detector to see how much the plant absorbs and where it goes — so farmers waste less fertiliser.</p></div>
+<div class="u18-tile"><span class="u18-icon">🩻</span><span class="u18-tag">Diagnosis</span><h3>Seeing inside the body</h3><p>A tracer is given to the patient and a <b>gamma camera</b> (or PET scanner) builds a picture from the rays escaping the body. Iodine naturally collects in the thyroid gland, so iodine tracers show doctors exactly how that gland is working.</p></div>
+<div class="u18-tile"><span class="u18-icon">🎯</span><span class="u18-tag">Therapy</span><h3>Treating cancer</h3><p>Focused gamma rays from <b>cobalt-60</b> can destroy a tumour while sparing nearby healthy tissue as much as possible. <b>Iodine-131</b> is swallowed and travels by itself to the thyroid, where its radiation treats thyroid cancer from the inside.</p></div>
+<div class="u18-tile"><span class="u18-icon">⏱️</span><span class="u18-tag">Choosing wisely</span><h3>Why half-life matters</h3><p>For a body scan we want hours, not years: the tracer must shine brightly for the picture, then fade away so the patient is not left radioactive. Try the technetium-99m simulation below.</p></div>
+</div>
+
+<h2 style="margin-top:30px">Mini simulation — technetium-99m, the hospital favourite</h2>
+<p class="steps">Tc-99m has a half-life of only <b>6 hours</b>. Drag the time slider and watch how quickly it fades:</p>
+<label>Time after the dose: <span id="tcTime">0</span> hours</label>
+<input id="tcSlider" type="range" min="0" max="48" step="1" value="0" style="padding:0;border:0">
+<div class="u18-meter"><i id="tcBar" style="width:100%"></i></div>
+<div class="u18-out" id="tcOut">100% remaining — full strength for the scan</div>
+<div class="u18-grid2">
+<div class="u18-tile"><h3>Why doctors love Tc-99m</h3><p>• It emits <b>gamma rays</b>, which escape the body and reach the camera.<br>• Its <b>6-hour half-life</b> means the dose is strong during the scan but mostly gone within a day.<br>• Its chemistry is <b>versatile</b> — it can be attached to different compounds to picture the heart, bones, lungs or kidneys.</p></div>
+<div class="u18-tile"><h3>Where does it come from?</h3><p>Such a short-lived isotope cannot be stored. Hospitals keep a <b>generator</b> containing molybdenum-99 (half-life about <b>66 hours</b>), which slowly decays into fresh Tc-99m. Staff “milk” the generator each morning for that day's scans.</p></div>
+</div>
+</section>
+
+<section class="card u18-card" id="dating">
+<p class="u18-kicker">18.5 · Radioactive dating</p>
+<h2>How scientists read the age of old things</h2>
+<p class="steps">While a plant or animal is alive, it keeps taking in carbon from the air and food, so the fraction of carbon-14 inside it stays the same as in the atmosphere. The moment it dies, the intake stops — and the C-14 already inside simply decays away, halving every <b>5,730 years</b>. Measuring what fraction is left is like reading a clock that started at death.</p>
+<div class="u18-steps">
+<div><b>1 · Alive</b>Breathing and eating keep C-14 topped up. The ratio matches the air.</div>
+<div><b>2 · Death</b>No new carbon enters. The clock starts ticking.</div>
+<div><b>3 · Decay</b>C-14 halves every 5,730 years: 100% → 50% → 25% → 12.5%…</div>
+<div><b>4 · Measure</b>Scientists measure the fraction left and calculate the age.</div>
+</div>
+<p class="steps">👉 Try it yourself with the <a href="#carbon-dating"><b>carbon-dating slider</b></a> earlier on this page — drag the percentage and see the age change.</p>
+<h2 style="margin-top:26px">Real-life examples</h2>
+<div class="u18-grid u18-anim">
+<div class="u18-tile"><span class="u18-icon">🏔️</span><h3>Ötzi the Iceman</h3><p>A frozen body found in the Alps. Carbon dating of his tissues and equipment gave an age of about <b>5,300 years</b> — he lived before the Egyptian pyramids were finished.</p></div>
+<div class="u18-tile"><span class="u18-icon">📜</span><h3>Dead Sea Scrolls</h3><p>Ancient manuscripts written on animal skin. Dating the parchment put the scrolls at roughly <b>2,000 years</b> old, matching what historians expected.</p></div>
+<div class="u18-tile"><span class="u18-icon">🛶</span><h3>Egyptian wood</h3><p>Timbers from ancient Egyptian boats and tombs have been dated by their C-14, helping archaeologists check the ages of pharaohs' reigns against written records.</p></div>
+<div class="u18-tile"><span class="u18-icon">🔥</span><h3>Cave-painting charcoal</h3><p>Charcoal from fires and drawings in caves tells us when early humans were there — the charcoal was once living wood, so its clock works.</p></div>
+<div class="u18-tile"><span class="u18-icon">🦣</span><h3>Mammoth bones</h3><p>Some mammoth remains date to around <b>40,000 years</b> — close to the limit of the method, because so little C-14 is left to measure.</p></div>
+<div class="u18-tile"><span class="u18-icon">⚠️</span><h3>The limits</h3><p>Carbon dating only works on material that was <b>once alive</b> (wood, bone, cloth, charcoal) and only up to about <b>50,000–60,000 years</b>. Older rocks need isotopes with much longer half-lives.</p></div>
+</div>
+<p class="steps" style="font-size:14px;color:#6b7280">Ages above are honest approximations — real dating reports always carry a ± uncertainty.</p>
+</section>
+
+<section class="card u18-card" id="reactions">
+<p class="u18-kicker">Nuclear reactions</p>
+<h2>When nuclei collide and change</h2>
+<p class="steps">In a nuclear reaction a small particle <b>a</b> strikes a target nucleus <b>X</b>, and out come a new nucleus <b>Y</b> and another particle <b>b</b>:</p>
+<div class="formula">a + X &nbsp;→&nbsp; Y + b</div>
+<p class="steps">In <b>1919 Ernest Rutherford</b> fired alpha particles at nitrogen gas and produced oxygen and a proton — the first time one element was deliberately changed into another:</p>
+<div class="eq"><sup>4</sup><sub>2</sub>He + <sup>14</sup><sub>7</sub>N → <sup>17</sup><sub>8</sub>O + <sup>1</sup><sub>1</sub>H</div>
+<p class="steps">Whatever happens inside, two totals never change: the total <b>mass number A</b> and the total <b>atomic number Z</b> are the same on both sides. That is your checking tool for every nuclear equation.</p>
+<h2 style="margin-top:26px">Try it — nucleon-balance checker</h2>
+<p class="steps">Pick a preset, or type your own totals. The checker adds up both sides for you.</p>
+<div class="u18-btns" id="balPresets"></div>
+<div class="row">
+<div><label>Left side — total A</label><input id="balLA" type="number" value="18"><label>Left side — total Z</label><input id="balLZ" type="number" value="9"></div>
+<div><label>Right side — total A</label><input id="balRA" type="number" value="18"><label>Right side — total Z</label><input id="balRZ" type="number" value="9"></div>
+</div>
+<div class="u18-out" id="balOut"></div>
+<div class="u18-note"><b>Worked check (Rutherford):</b> Left A = 4 + 14 = 18, right A = 17 + 1 = 18 ✓. Left Z = 2 + 7 = 9, right Z = 8 + 1 = 9 ✓. Balanced — so the equation is allowed. If your totals do not match, a particle is missing or wrong.</div>
+</section>
+
+<section class="card u18-card" id="fission">
+<p class="u18-kicker">18.6 · Nuclear fission</p>
+<h2>Splitting the heaviest nuclei</h2>
+<p class="steps">Some very heavy nuclei, like uranium-235, can <b>split into two smaller nuclei</b> when struck by a slow neutron. The nucleus first swallows the neutron and becomes excited uranium-236, wobbles like a stretched water drop, then breaks apart — releasing energy and extra neutrons:</p>
+<div class="eq"><sup>1</sup><sub>0</sub>n + <sup>235</sup><sub>92</sub>U → <sup>236</sup><sub>92</sub>U* → <sup>141</sup><sub>56</sub>Ba + <sup>92</sup><sub>36</sub>Kr + 3 <sup>1</sup><sub>0</sub>n + energy</div>
+<canvas class="u18-canvas" id="fissionCv" width="1000" height="420" role="img" aria-label="Animation of a neutron splitting uranium-235 into barium-141, krypton-92 and three neutrons"></canvas>
+<div class="controls"><button id="fissionPlay">▶ Play fission</button><button id="fissionReplay">↻ Replay</button></div>
+<div class="u18-grid">
+<div class="u18-tile"><h3>2.5 neutrons on average</h3><p>Each fission releases 2 or 3 neutrons — about <b>2.5 on average</b>. Those neutrons can split more uranium nuclei. That is the <b>chain reaction</b>.</p></div>
+<div class="u18-tile"><h3>Enormous energy</h3><p>Your textbook compares <b>1 kg of uranium</b> with roughly <b>3,000 tons of coal</b> (book comparison) — a hint of how much energy is locked inside nuclei compared with chemical burning.</p></div>
+<div class="u18-tile"><h3>How it was found</h3><p>In <b>1938, Otto Hahn and Fritz Strassmann</b> found barium among the products of bombarded uranium. <b>Lise Meitner and Otto Frisch</b> explained what it meant: the nucleus had split in two.</p></div>
+</div>
+
+<h2 style="margin-top:30px">Chain reaction — controlled or uncontrolled?</h2>
+<p class="steps">If every neutron goes on to split another nucleus, the number of fissions multiplies each generation: 1 → 3 → 9 → 27… That runaway growth is an <b>uncontrolled</b> chain reaction. In a <b>reactor</b>, control rods soak up the extra neutrons so that, on average, only <b>one</b> neutron from each fission causes the next — steady power instead of an explosion.</p>
+<div class="u18-btns" id="chainBtns">
+<button data-mode="uncontrolled" class="on">Uncontrolled (multiplying)</button>
+<button data-mode="controlled">Controlled (reactor)</button>
+</div>
+<canvas class="u18-canvas-sm" id="chainCv" width="1000" height="320" role="img" aria-label="Chain reaction simulation showing generations of fissions"></canvas>
+<div class="controls"><button id="chainPlay">▶ Run generations</button><button id="chainReset">↻ Reset</button></div>
+<div class="u18-out" id="chainOut">Generation 0 · 1 fission · 1 neutron starting the chain</div>
+</section>
+
+<section class="card u18-card" id="fusion">
+<p class="u18-kicker">18.7 · Nuclear fusion</p>
+<h2>Joining light nuclei — the Sun's fire</h2>
+<p class="steps">Fusion is fission in reverse: <b>light nuclei join together</b> to make a heavier one. Deep inside the Sun, hydrogen nuclei are squeezed and heated so fiercely that they fuse into helium. The helium weighs slightly <b>less</b> than the hydrogen that made it — and that missing mass becomes energy. That is the sunlight warming you right now.</p>
+<p class="steps">The Sun mainly uses the <b>proton–proton cycle</b>. Step through it:</p>
+<canvas class="u18-canvas-sm" id="fusionCv" width="1000" height="320" role="img" aria-label="Step by step diagram of the proton proton fusion cycle"></canvas>
+<div class="u18-out" id="fusionOut"></div>
+<div class="controls"><button id="fusionPrev">← Previous step</button><button id="fusionNext">Next step →</button><button id="fusionAuto">▶ Auto-play</button></div>
+<div class="u18-grid2">
+<div class="u18-tile"><h3>Why is fusion hard on Earth?</h3><p>Protons repel each other strongly (same charge). Only at <b>millions of degrees</b> and crushing pressure do they move fast enough to fuse. The Sun's gravity provides both; on Earth we must build machines that hold a gas hotter than the Sun's core without touching any wall.</p></div>
+<div class="u18-tile"><h3>Fission vs fusion — one line each</h3><p><b>Fission:</b> a heavy nucleus splits (uranium) — used in today's reactors.<br><b>Fusion:</b> light nuclei join (hydrogen → helium) — powers the Sun and stars, and is the goal of future clean power.</p></div>
+</div>
+</section>
+
+<section class="card u18-card" id="background">
+<p class="u18-kicker">18.8 · Background radiation</p>
+<h2>The radiation that is always around us</h2>
+<p class="steps">Even with no radioactive source nearby, a Geiger counter still clicks now and then. This natural <b>background radiation</b> comes from three places:</p>
+<div class="u18-grid u18-anim">
+<div class="u18-tile"><span class="u18-icon">☀️</span><span class="u18-tag">From space</span><h3>Cosmic radiation</h3><p>High-energy particles rain down from the Sun and deep space. Our atmosphere absorbs most of them, so the dose is higher on mountains and in aeroplanes than at sea level.</p></div>
+<div class="u18-tile"><span class="u18-icon">🪨</span><span class="u18-tag">From the ground</span><h3>Terrestrial radiation</h3><p>Rocks and soil contain traces of uranium, thorium and potassium-40. They also release <b>radon</b>, a radioactive gas that can collect inside poorly ventilated buildings — the biggest natural source for many people.</p></div>
+<div class="u18-tile"><span class="u18-icon">🧍</span><span class="u18-tag">From inside us</span><h3>Internal radiation</h3><p>Your own body is slightly radioactive. Food and air bring in <b>potassium-40</b>, <b>carbon-14</b> and traces of <b>lead-210</b>, which decay inside you throughout your life. This is normal and unavoidable.</p></div>
+</div>
+<div class="u18-note"><b>Why it matters:</b> scientists always measure background first and subtract it. And it puts risk in perspective — we all live with a small natural dose every day; safety rules keep any <i>extra</i> dose as low as reasonably possible.</div>
+</section>
+
+<section class="card u18-card" id="safety">
+<p class="u18-kicker">18.9 · Hazards &amp; safety</p>
+<h2>Respect radiation: time, distance, shielding</h2>
+<p class="steps">Ionising radiation can damage living cells. How serious the harm is depends on the <b>dose</b> and how quickly it is received:</p>
+<table class="tbl"><tr><th>Effect</th><th>What happens</th><th>When</th></tr>
+<tr><td><b>Acute effects</b></td><td>A large dose in a short time makes a person ill quickly — sickness, burns, damaged blood cells. Very large doses can be fatal.</td><td>Hours to weeks</td></tr>
+<tr><td><b>Latent (delayed) effects</b></td><td>Small doses may damage cell DNA. The cell usually repairs itself, but there is a small increased chance of cancer years later.</td><td>Years later</td></tr></table>
+<p class="steps">That is why everyone who works with radiation follows three simple rules. Try the demo — change each slider and watch your relative dose:</p>
+<div class="row">
+<div><label>Time near source: <span id="tdsTimeV">10</span> min</label><input id="tdsTime" type="range" min="1" max="60" value="10" style="padding:0;border:0">
+<label>Distance: <span id="tdsDistV">1.0</span> m</label><input id="tdsDist" type="range" min="0.5" max="5" step="0.5" value="1" style="padding:0;border:0"></div>
+<div><label>Shielding layers (lead/concrete): <span id="tdsShieldV">0</span></label><input id="tdsShield" type="range" min="0" max="4" step="1" value="0" style="padding:0;border:0">
+<p class="steps" style="margin-top:14px">Each shielding layer in this demo halves the dose. Distance follows the <b>inverse-square law</b>: twice as far means one quarter of the dose.</p></div>
+</div>
+<div class="u18-meter"><i id="tdsBar" style="width:50%"></i></div>
+<div class="u18-out" id="tdsOut"></div>
+<div class="u18-grid">
+<div class="u18-tile"><h3>⏱️ Less time</h3><p>Plan the work, handle the source briefly, and step away. Half the time means half the dose.</p></div>
+<div class="u18-tile"><h3>📏 More distance</h3><p>Use tongs and keep back. Doubling the distance cuts the dose to one quarter.</p></div>
+<div class="u18-tile"><h3>🧱 Shielding</h3><p>Lead aprons, lead-glass screens and concrete walls absorb radiation before it reaches you. Sources are stored in lead boxes.</p></div>
+</div>
+<p class="steps" style="margin-top:18px"><b>School lab rules:</b> never touch a source with bare hands — use tongs; keep it pointing away from people; never eat or drink near sources; return the source to its lead box immediately after use; and always obey the warning sign:</p>
+<div class="u18-symbols">
+<figure><svg width="110" height="110" viewBox="0 0 110 110" role="img" aria-label="Radiation trefoil warning symbol"><circle cx="55" cy="55" r="52" fill="#f7d117" stroke="#111" stroke-width="3"/><g fill="#111"><circle cx="55" cy="55" r="9"/><path d="M55 55 L40 22 A37 37 0 0 1 70 22 Z"/><path d="M55 55 L88 72 A37 37 0 0 1 70 88 Z" transform="rotate(0 55 55)"/><path d="M55 55 L22 72 A37 37 0 0 1 40 88 Z"/></g></svg><figcaption><b>Trefoil</b> — the classic radiation warning sign on sources and lab doors.</figcaption></figure>
+<figure><svg width="150" height="110" viewBox="0 0 150 110" role="img" aria-label="IAEA supplementary radiation warning symbol"><rect x="3" y="3" width="144" height="104" fill="#c8102e"/><g fill="#fff"><path d="M30 22 h34 v10 H42 v12 h18 v10 H42 v34 h-12 Z" opacity="0"/><circle cx="42" cy="34" r="11"/><path d="M42 45 L30 84 h24 Z"/><path d="M96 20 a20 20 0 1 1 -14 34" fill="none" stroke="#fff" stroke-width="7"/><path d="M118 78 L92 58 l4 24 Z"/><path d="M112 92 h26 M118 84 v16" stroke="#fff" stroke-width="6"/></g></svg><figcaption><b>IAEA supplementary symbol</b> — a person fleeing radiation, added so the warning is understood even without words. (Simplified drawing.)</figcaption></figure>
+</div>
+</section>
+
+<section class="card u18-card" id="assignment">
+<p class="u18-kicker">Assignment 18.3 · Worked example</p>
+<h2>Lead-210: how much is left?</h2>
+<div class="steps">
+<p><b>Question.</b> Lead-210 has a half-life of 22.3 years. A sample starts with 80 mg. How much lead-210 remains after 66.9 years?</p>
+<p><b>Step 1 — Count the half-lives.</b> n = Δt / T½ = 66.9 / 22.3 = <b>3 half-lives</b>.</p>
+<p><b>Step 2 — Halve three times.</b> 80 mg → 40 mg (22.3 y) → 20 mg (44.6 y) → <b>10 mg</b> (66.9 y).</p>
+<p><b>Step 3 — Formula check.</b> N = (½)³ × 80 = 80 / 8 = <b>10 mg</b>. ✓</p>
+<p>So after 66.9 years only <b>10 mg</b> of the original lead-210 remains; the other 70 mg has decayed into daughter nuclei.</p>
+</div>
+<h2 style="margin-top:26px">Now you try</h2>
+<details class="u18-reveal"><summary>Q1. Iodine-131 (half-life 8 days): a hospital dose is 64 units. How much remains after 24 days?</summary><p>24 / 8 = 3 half-lives. 64 → 32 → 16 → <b>8 units</b>.</p></details>
+<details class="u18-reveal"><summary>Q2. A wooden tool has 12.5% of its original C-14 left. About how old is it?</summary><p>100% → 50% → 25% → 12.5% is 3 half-lives. 3 × 5,730 = <b>about 17,190 years</b>.</p></details>
+<details class="u18-reveal"><summary>Q3. Balance it: ⁴₂He + ⁹₄Be → ¹²₆C + ? What is the missing particle?</summary><p>A: 4 + 9 = 13, so missing A = 13 − 12 = 1. Z: 2 + 4 = 6, so missing Z = 6 − 6 = 0. A = 1, Z = 0 is a <b>neutron</b> (¹₀n) — this is how Chadwick discovered the neutron in 1932.</p></details>
+</section>
+
 <section class="card" style="margin-top:28px"><h2>BISE Peshawar — Class 10 Physics Table of Specifications</h2><p class="steps">Official BISE Peshawar SSC model-paper document: Table of Specifications (TOS) for Class 10 Physics. Use it to see how marks are distributed across units, including Radioactivity, before your board exam.</p><p><a href="https://www.bisep.edu.pk/downloads/ssc/ModelPapers2024/Tos_Physics_10th.pdf" target="_blank" rel="noopener" style="display:inline-block;background:#0c1a30;color:#faf6ed;padding:14px 22px;border-radius:6px;text-decoration:none;font-weight:700">Open / Download TOS Physics 10th (PDF)</a></p><p style="font-size:14px;color:#6b7280">Source: bisep.edu.pk · SSC Model Papers 2024</p></section>
 <section class="card" style="margin-top:28px"><h2>BISE Abbottabad — Class 10 Mathematics Table of Specifications</h2><p class="steps">Official BISE Abbottabad model-paper document: Table of Specifications (TOS) for Class 10 Mathematics (Elective). Use it to see how marks are distributed across chapters before your board exam.</p><p><a href="https://www.biseatd.edu.pk/images/subject-category-subjects/Model_Papers_Class_10/Mathematics%20Elective/TABLE_OF_SPECIFICATION_MATHEMATICS_CLASS_10.pdf" target="_blank" rel="noopener" style="display:inline-block;background:#0c1a30;color:#faf6ed;padding:14px 22px;border-radius:6px;text-decoration:none;font-weight:700">Open / Download TOS Mathematics Class 10 (PDF)</a></p><p style="font-size:14px;color:#6b7280">Source: biseatd.edu.pk · Model Papers Class 10</p></section>
 <section class="card" style="margin-top:28px"><h2>BISE Peshawar — Class 10 Chemistry Table of Specifications</h2><p class="steps">Official BISE Peshawar SSC model-paper document: Table of Specifications (TOS) for Class 10 Chemistry. Use it to see how marks are distributed across units before your board exam.</p><p><a href="https://www.bisep.edu.pk/downloads/ssc/ModelPapers2024/Table_of_Specification_Chemistry_10TH.pdf" target="_blank" rel="noopener" style="display:inline-block;background:#0c1a30;color:#faf6ed;padding:14px 22px;border-radius:6px;text-decoration:none;font-weight:700">Open / Download TOS Chemistry 10th (PDF)</a></p><p style="font-size:14px;color:#6b7280">Source: bisep.edu.pk · SSC Model Papers 2024</p></section>
 <section class="card" style="margin-top:28px"><h2>BISE Peshawar — Class 10 Biology Table of Specifications</h2><p class="steps">Official BISE Peshawar SSC model-paper document: Table of Specifications (TOS) for Class 10 Biology. Use it to see how marks are distributed across chapters before your board exam.</p><p><a href="https://www.bisep.edu.pk/downloads/ssc/ModelPapers2024/TABLE_OF_SPECIFICATION_10th_I.pdf" target="_blank" rel="noopener" style="display:inline-block;background:#0c1a30;color:#faf6ed;padding:14px 22px;border-radius:6px;text-decoration:none;font-weight:700">Open / Download TOS Biology 10th (PDF)</a></p><p style="font-size:14px;color:#6b7280">Source: bisep.edu.pk · SSC Model Papers 2024</p></section>
 <section class="card" style="margin-top:28px"><h2>BISE Peshawar — Class 10 Urdu Table of Specifications</h2><p class="steps">Official BISE Peshawar SSC model-paper document: Table of Specifications (TOS) for Class 10 Urdu. Use it to see how marks are distributed before your board exam.</p><p><a href="https://www.bisep.edu.pk/downloads/ssc/ModelPapers2024/TABLE_OF_SPECIFICATIONS_URDU_10th.pdf" target="_blank" rel="noopener" style="display:inline-block;background:#0c1a30;color:#faf6ed;padding:14px 22px;border-radius:6px;text-decoration:none;font-weight:700">Open / Download TOS Urdu 10th (PDF)</a></p><p style="font-size:14px;color:#6b7280">Source: bisep.edu.pk · SSC Model Papers 2024</p></section>
+<section class="card" style="margin-top:28px"><h2>BISE Peshawar — Class 10 Pakistan Studies Table of Specifications</h2><p class="steps">Official BISE Peshawar SSC model-paper document: Table of Specifications (TOS) for Class 10 Pakistan Studies. Use it to see how marks are distributed across units before your board exam.</p><p><a href="https://www.bisep.edu.pk/downloads/ssc/ModelPapers2024/TOS_Pakistan%20Studies_10.pdf" target="_blank" rel="noopener" style="display:inline-block;background:#0c1a30;color:#faf6ed;padding:14px 22px;border-radius:6px;text-decoration:none;font-weight:700">Open / Download TOS Pakistan Studies 10th (PDF)</a></p><p style="font-size:14px;color:#6b7280">Source: bisep.edu.pk · SSC Model Papers 2024</p></section>
+</main>
 <footer>Developed by Saif Ur Rehman SST (M/P) · Nuclear Decay Simulator · For students of Physics</footer>
 <script>
 const E=[[1, "H", "Hydrogen", 1.008], [2, "He", "Helium", 4.003], [3, "Li", "Lithium", 6.94], [4, "Be", "Beryllium", 9.012], [5, "B", "Boron", 10.81], [6, "C", "Carbon", 12.011], [7, "N", "Nitrogen", 14.007], [8, "O", "Oxygen", 15.999], [9, "F", "Fluorine", 18.998], [10, "Ne", "Neon", 20.18], [11, "Na", "Sodium", 22.99], [12, "Mg", "Magnesium", 24.305], [13, "Al", "Aluminium", 26.982], [14, "Si", "Silicon", 28.085], [15, "P", "Phosphorus", 30.974], [16, "S", "Sulfur", 32.06], [17, "Cl", "Chlorine", 35.45], [18, "Ar", "Argon", 39.948], [19, "K", "Potassium", 39.098], [20, "Ca", "Calcium", 40.078], [21, "Sc", "Scandium", 44.956], [22, "Ti", "Titanium", 47.867], [23, "V", "Vanadium", 50.942], [24, "Cr", "Chromium", 51.996], [25, "Mn", "Manganese", 54.938], [26, "Fe", "Iron", 55.845], [27, "Co", "Cobalt", 58.933], [28, "Ni", "Nickel", 58.693], [29, "Cu", "Copper", 63.546], [30, "Zn", "Zinc", 65.38], [31, "Ga", "Gallium", 69.723], [32, "Ge", "Germanium", 72.63], [33, "As", "Arsenic", 74.922], [34, "Se", "Selenium", 78.971], [35, "Br", "Bromine", 79.904], [36, "Kr", "Krypton", 83.798], [37, "Rb", "Rubidium", 85.468], [38, "Sr", "Strontium", 87.62], [39, "Y", "Yttrium", 88.906], [40, "Zr", "Zirconium", 91.224], [41, "Nb", "Niobium", 92.906], [42, "Mo", "Molybdenum", 95.95], [43, "Tc", "Technetium", 98.0], [44, "Ru", "Ruthenium", 101.07], [45, "Rh", "Rhodium", 102.91], [46, "Pd", "Palladium", 106.42], [47, "Ag", "Silver", 107.87], [48, "Cd", "Cadmium", 112.41], [49, "In", "Indium", 114.82], [50, "Sn", "Tin", 118.71], [51, "Sb", "Antimony", 121.76], [52, "Te", "Tellurium", 127.6], [53, "I", "Iodine", 126.9], [54, "Xe", "Xenon", 131.29], [55, "Cs", "Caesium", 132.91], [56, "Ba", "Barium", 137.33], [57, "La", "Lanthanum", 138.91], [58, "Ce", "Cerium", 140.12], [59, "Pr", "Praseodymium", 140.91], [60, "Nd", "Neodymium", 144.24], [61, "Pm", "Promethium", 145.0], [62, "Sm", "Samarium", 150.36], [63, "Eu", "Europium", 151.96], [64, "Gd", "Gadolinium", 157.25], [65, "Tb", "Terbium", 158.93], [66, "Dy", "Dysprosium", 162.5], [67, "Ho", "Holmium", 164.93], [68, "Er", "Erbium", 167.26], [69, "Tm", "Thulium", 168.93], [70, "Yb", "Ytterbium", 173.05], [71, "Lu", "Lutetium", 174.97], [72, "Hf", "Hafnium", 178.49], [73, "Ta", "Tantalum", 180.95], [74, "W", "Tungsten", 183.84], [75, "Re", "Rhenium", 186.21], [76, "Os", "Osmium", 190.23], [77, "Ir", "Iridium", 192.22], [78, "Pt", "Platinum", 195.08], [79, "Au", "Gold", 196.97], [80, "Hg", "Mercury", 200.59], [81, "Tl", "Thallium", 204.38], [82, "Pb", "Lead", 207.2], [83, "Bi", "Bismuth", 208.98], [84, "Po", "Polonium", 209.0], [85, "At", "Astatine", 210.0], [86, "Rn", "Radon", 222.0], [87, "Fr", "Francium", 223.0], [88, "Ra", "Radium", 226.0], [89, "Ac", "Actinium", 227.0], [90, "Th", "Thorium", 232.04], [91, "Pa", "Protactinium", 231.04], [92, "U", "Uranium", 238.03], [93, "Np", "Neptunium", 237.0], [94, "Pu", "Plutonium", 244.0], [95, "Am", "Americium", 243.0], [96, "Cm", "Curium", 247.0], [97, "Bk", "Berkelium", 247.0], [98, "Cf", "Californium", 251.0], [99, "Es", "Einsteinium", 252.0], [100, "Fm", "Fermium", 257.0], [101, "Md", "Mendelevium", 258.0], [102, "No", "Nobelium", 259.0], [103, "Lr", "Lawrencium", 266.0], [104, "Rf", "Rutherfordium", 267.0], [105, "Db", "Dubnium", 268.0], [106, "Sg", "Seaborgium", 269.0], [107, "Bh", "Bohrium", 270.0], [108, "Hs", "Hassium", 277.0], [109, "Mt", "Meitnerium", 278.0], [110, "Ds", "Darmstadtium", 281.0], [111, "Rg", "Roentgenium", 282.0], [112, "Cn", "Copernicium", 285.0], [113, "Nh", "Nihonium", 286.0], [114, "Fl", "Flerovium", 289.0], [115, "Mc", "Moscovium", 290.0], [116, "Lv", "Livermorium", 293.0], [117, "Ts", "Tennessine", 294.0], [118, "Og", "Oganesson", 294.0]];
@@ -450,4 +678,147 @@ document.getElementById('newq').onclick=quiz;quiz();
 const ci=document.getElementById('ci'),bq=document.getElementById('bq');
 ci.oninput=()=>bq.value=(+ci.value*3.7e10)||0;bq.oninput=()=>ci.value=(+bq.value/3.7e10)||0;
 sync();
-</script></body></html>
+</script>
+<script>
+(function(){
+"use strict";
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(id){return document.getElementById(id)}
+/* 1 Carbon isotope explorer */
+var ISO={
+11:{n:5,stable:false,head:"Carbon-11 — radioactive, made by humans",body:"<b>6 protons + 5 neutrons.</b> Too few neutrons, so the nucleus is unstable. It is <b>artificial</b> — made in a cyclotron — and decays with a half-life of only <b>20.3 minutes</b>. That short life is exactly why it is used in PET scans: bright signal, then gone."},
+12:{n:6,stable:true,head:"Carbon-12 — stable, the common one",body:"<b>6 protons + 6 neutrons</b> — perfectly balanced and <b>stable</b>. About <b>98.89%</b> of all carbon on Earth is C-12. It is the standard against which atomic masses are measured."},
+13:{n:7,stable:true,head:"Carbon-13 — stable, the rare twin",body:"<b>6 protons + 7 neutrons.</b> Still <b>stable</b>, but rare: about <b>1.11%</b> of natural carbon. Scientists use it as a tracer in chemistry and medicine because instruments can tell it apart from C-12."},
+14:{n:8,stable:false,head:"Carbon-14 — radioactive, nature's clock",body:"<b>6 protons + 8 neutrons</b> — one neutron too many, so it slowly decays (beta) back to nitrogen. Only a <b>trace</b> exists in nature, made by cosmic rays high in the atmosphere. Half-life <b>5,730 years</b> — the basis of carbon dating below."}};
+var isoBtns=$("isoBtns");
+[11,12,13,14].forEach(function(a){
+ var b=document.createElement("button");b.textContent="C-"+a;b.dataset.a=a;
+ b.onclick=function(){selectIso(a)};isoBtns.appendChild(b);});
+function selectIso(a){
+ var d=ISO[a];
+ Array.prototype.forEach.call(isoBtns.children,function(b){b.classList.toggle("on",+b.dataset.a===a)});
+ var pts=[],i,total=6+d.n;
+ for(i=0;i<total;i++){var ang=i*2.399963,r=26+58*Math.sqrt(i/Math.max(total-1,1));
+  pts.push({x:150+Math.cos(ang)*r,y:150+Math.sin(ang)*r,p:i%2===0&&pts.filter(function(q){return q.p}).length<6});}
+ /* ensure exactly 6 protons */
+ var pc=pts.filter(function(q){return q.p}).length;
+ for(i=0;pc<6&&i<pts.length;i++){if(!pts[i].p){pts[i].p=true;pc++}}
+ var svg='<circle cx="150" cy="150" r="118" fill="none" stroke="#c9a227" stroke-width="2" stroke-dasharray="5 7" class="'+(d.stable?"":"u18-rays")+'"/>';
+ pts.forEach(function(q){svg+='<circle cx="'+q.x.toFixed(1)+'" cy="'+q.y.toFixed(1)+'" r="24" fill="'+(q.p?"#e4572e":"#3e7cb1")+'" stroke="#0c1a30" stroke-width="2"/><text x="'+q.x.toFixed(1)+'" y="'+(q.y+6).toFixed(1)+'" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">'+(q.p?"+":"0")+'</text>'});
+ svg+='<text x="150" y="292" text-anchor="middle" font-size="19" font-weight="bold" fill="#f5f1e6">C-'+a+' · 6p + '+d.n+'n</text>';
+ $("isoSvg").innerHTML=svg;
+ $("isoFact").innerHTML="<b>"+d.head+"</b><br>"+d.body+"<br><br>Status: "+(d.stable?'<span class="u18-stable">● Stable — never decays</span>':'<span class="u18-radio">● Radioactive — decays</span>');
+}
+selectIso(12);
+/* 2 Tc-99m */
+var tc=$("tcSlider");
+function tcUpdate(){var t=+tc.value,pct=Math.pow(0.5,t/6)*100;
+ $("tcTime").textContent=t;$("tcBar").style.width=pct+"%";
+ var msg=t===0?"full strength for the scan":t<=6?"still strong — ideal scanning window":t<=24?"fading fast — dose to the patient dropping":"almost gone — the patient is no longer meaningfully radioactive";
+ $("tcOut").textContent=pct.toFixed(pct<10?1:0)+"% remaining after "+t+" h — "+msg;}
+tc.oninput=tcUpdate;tcUpdate();
+/* 4 Balance checker */
+var presets=[["Rutherford 1919",18,9,18,9],["Alpha decay Ra-224",224,88,224,88],["Fission U-235 + n",236,92,236,92],["Try a wrong one",18,9,17,9]];
+var bp=$("balPresets");
+presets.forEach(function(pr){var b=document.createElement("button");b.textContent=pr[0];
+ b.onclick=function(){$("balLA").value=pr[1];$("balLZ").value=pr[2];$("balRA").value=pr[3];$("balRZ").value=pr[4];balUpdate()};bp.appendChild(b);});
+function balUpdate(){var la=+$("balLA").value||0,lz=+$("balLZ").value||0,ra=+$("balRA").value||0,rz=+$("balRZ").value||0;
+ var okA=la===ra,okZ=lz===rz;
+ $("balOut").innerHTML="A: "+la+" "+(okA?"=":"≠")+" "+ra+" &nbsp;·&nbsp; Z: "+lz+" "+(okZ?"=":"≠")+" "+rz+"<br>"+
+ (okA&&okZ?'<span class="u18-stable">✓ Balanced — nucleons and charge are conserved</span>':'<span class="u18-radio">✗ Not balanced — a particle is missing or wrong</span>');}
+["balLA","balLZ","balRA","balRZ"].forEach(function(id){$(id).oninput=balUpdate});balUpdate();
+/* helpers for canvas */
+function ball(ctx,x,y,r,color,label,sub){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=color;ctx.fill();
+ ctx.fillStyle="#fff";ctx.font="bold "+Math.max(13,r*0.42)+"px system-ui";ctx.textAlign="center";ctx.fillText(label,x,y+5);
+ if(sub){ctx.fillStyle="#b9c4d6";ctx.font="600 15px system-ui";ctx.fillText(sub,x,y+r+22)}}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+/* 5 Fission */
+var fcv=$("fissionCv"),fx=fcv.getContext("2d"),fAnim=null;
+function drawFission(t){
+ fx.clearRect(0,0,1000,420);fx.textAlign="center";
+ if(t<0.28){var k=ease(t/0.28);
+  ball(fx,760,210,86,"#7a4a21","U-235","uranium nucleus");
+  ball(fx,90+k*540,210,17,"#3e7cb1","n","neutron");
+  fx.fillStyle="#f5f1e6";fx.font="600 19px Georgia";fx.fillText("A slow neutron approaches uranium-235…",500,52);
+ }else if(t<0.5){var w=Math.sin((t-0.28)*90)*7;
+  fx.save();fx.translate(620,210);fx.scale(1.25+w/90,0.82-w/120);ball(fx,0,0,88,"#a35a1b","U-236*","");fx.restore();
+  fx.fillStyle="#b9c4d6";fx.font="600 15px system-ui";fx.fillText("excited, wobbling nucleus",620,345);
+  fx.fillStyle="#f5f1e6";fx.font="600 19px Georgia";fx.fillText("The neutron is absorbed — U-236* is unstable and stretches…",500,52);
+ }else{var k2=ease(Math.min((t-0.5)/0.5,1));
+  ball(fx,620-k2*330,210-k2*55,62,"#1c8a4a","Ba-141","barium");
+  ball(fx,620+k2*250,210+k2*65,50,"#614ce1","Kr-92","krypton");
+  [[-1,-1],[0.25,-1.25],[1,0.15]].forEach(function(d,i){
+   ball(fx,620+d[0]*k2*330,210+d[1]*k2*150,16,"#3e7cb1","n",i===0?"3 neutrons":"");});
+  fx.strokeStyle="#ffd23f";fx.lineWidth=4;
+  for(var i=0;i<8;i++){var a=i*Math.PI/4+k2;fx.beginPath();
+   fx.moveTo(620+Math.cos(a)*55*k2,210+Math.sin(a)*55*k2);
+   fx.lineTo(620+Math.cos(a)*(95+70*k2),210+Math.sin(a)*(95+70*k2));fx.stroke();}
+  fx.fillStyle="#ffd23f";fx.font="bold 24px Georgia";fx.fillText("⚡ energy released",500,52);
+  fx.fillStyle="#f5f1e6";fx.font="600 18px Georgia";
+  fx.fillText("Two smaller nuclei + 3 neutrons + energy",500,392);
+ }
+}
+function playFission(){if(fAnim)cancelAnimationFrame(fAnim);
+ if(reduced){drawFission(1);return}
+ var start=null;
+ function fr(ts){if(!start)start=ts;var t=Math.min((ts-start)/3600,1);drawFission(t);
+  if(t<1)fAnim=requestAnimationFrame(fr)}fAnim=requestAnimationFrame(fr);}
+$("fissionPlay").onclick=playFission;$("fissionReplay").onclick=playFission;drawFission(0);
+/* chain reaction */
+var chainMode="uncontrolled",chainGen=0,chainTimer=null,ccv=$("chainCv"),cx=ccv.getContext("2d");
+Array.prototype.forEach.call($("chainBtns").children,function(b){
+ b.onclick=function(){chainMode=b.dataset.mode;
+  Array.prototype.forEach.call($("chainBtns").children,function(x){x.classList.toggle("on",x===b)});
+  resetChain();};});
+function chainCount(g){return chainMode==="uncontrolled"?Math.pow(3,g):1}
+function drawChain(){
+ cx.clearRect(0,0,1000,320);
+ if(chainMode==="controlled"){cx.fillStyle="#39445a";
+  [300,500,700].forEach(function(x){cx.fillRect(x-14,18,28,210)});
+  cx.fillStyle="#f5f1e6";cx.font="600 16px system-ui";cx.textAlign="center";
+  cx.fillText("control rods absorb extra neutrons",500,300);}
+ var n=Math.min(chainCount(chainGen),81),cols=Math.ceil(Math.sqrt(n*2.6)),rows=Math.ceil(n/cols);
+ for(var i=0;i<n;i++){var col=i%cols,row=Math.floor(i/cols);
+  var x=500+(col-(cols-1)/2)*56,y=140+(row-(rows-1)/2)*56;
+  ball(cx,x,y,21,chainMode==="uncontrolled"&&chainGen>2?"#b03a2e":"#7a4a21","U","");}
+ var total=0;for(var g=0;g<=chainGen;g++)total+=chainCount(g);
+ $("chainOut").textContent="Generation "+chainGen+" · "+chainCount(chainGen)+" fission"+(chainCount(chainGen)>1?"s":"")+" this generation · "+total+" total"+
+  (chainMode==="controlled"?" — steady power, like a reactor ✓":chainGen>=4?" — runaway growth! That is why reactors need control rods":" — multiplying ×3 each generation");
+}
+function resetChain(){chainGen=0;if(chainTimer)clearInterval(chainTimer);chainTimer=null;drawChain()}
+$("chainReset").onclick=resetChain;
+$("chainPlay").onclick=function(){resetChain();
+ if(reduced){chainGen=4;drawChain();return}
+ chainTimer=setInterval(function(){chainGen++;drawChain();
+  if(chainGen>=4){clearInterval(chainTimer);chainTimer=null}},950);};
+drawChain();
+/* 6 Fusion steps */
+var FUSION=[
+ {t:"Step 1 — Two protons collide",d:"In the Sun's core, two hydrogen nuclei (protons) smash together. One proton changes into a neutron, forming deuterium (¹H + ¹H → ²H).",draw:function(c){ball(c,380,150,34,"#e4572e","p","proton");ball(c,620,150,34,"#e4572e","p","proton");c.fillStyle="#ffd23f";c.font="bold 30px Georgia";c.fillText("→",500,160)}},
+ {t:"Step 2 — Deuterium is formed",d:"Deuterium (one proton + one neutron) is the first building block. A positron and a neutrino fly away, carrying a little energy.",draw:function(c){ball(c,470,150,34,"#e4572e","p","");ball(c,540,150,34,"#3e7cb1","n","");c.fillStyle="#f5f1e6";c.font="600 17px system-ui";c.fillText("deuterium ²H",505,225)}},
+ {t:"Step 3 — Add another proton → helium-3",d:"The deuterium captures another proton and becomes helium-3 (2 protons + 1 neutron), releasing gamma-ray energy.",draw:function(c){ball(c,450,125,32,"#e4572e","p","");ball(c,520,125,32,"#e4572e","p","");ball(c,485,190,32,"#3e7cb1","n","");ball(c,760,150,26,"#e4572e","p","incoming");c.fillStyle="#f5f1e6";c.font="600 17px system-ui";c.fillText("helium-3 ³He",485,262)}},
+ {t:"Step 4 — Two helium-3 nuclei meet",d:"This happens twice, making two helium-3 nuclei. They collide with each other…",draw:function(c){[330,670].forEach(function(cx0){ball(c,cx0-32,125,30,"#e4572e","p","");ball(c,cx0+32,125,30,"#e4572e","p","");ball(c,cx0,188,30,"#3e7cb1","n","")});c.fillStyle="#ffd23f";c.font="bold 30px Georgia";c.fillText("→ ←",500,160)}},
+ {t:"Step 5 — Helium-4 + energy!",d:"…and join into one stable helium-4 nucleus, throwing back 2 protons. Net result: 4 protons → helium-4 + energy. The helium weighs less than the 4 protons — the missing mass became sunlight.",draw:function(c){ball(c,465,120,34,"#e4572e","p","");ball(c,540,120,34,"#e4572e","p","");ball(c,465,195,34,"#3e7cb1","n","");ball(c,540,195,34,"#3e7cb1","n","");c.strokeStyle="#ffd23f";c.lineWidth=4;for(var i=0;i<8;i++){var a=i*Math.PI/4;c.beginPath();c.moveTo(502+Math.cos(a)*95,158+Math.sin(a)*80);c.lineTo(502+Math.cos(a)*140,158+Math.sin(a)*118);c.stroke()}c.fillStyle="#ffd23f";c.font="bold 21px Georgia";c.fillText("☀ energy",502,292)}}];
+var fStep=0,fTimer=null,ucv=$("fusionCv"),ux=ucv.getContext("2d");
+function drawFusion(){ux.clearRect(0,0,1000,320);FUSION[fStep].draw(ux);
+ $("fusionOut").innerHTML="<b>"+FUSION[fStep].t+"</b><br><span style='font-size:16px;font-family:Inter,system-ui'>"+FUSION[fStep].d+"</span>";}
+$("fusionNext").onclick=function(){fStep=Math.min(fStep+1,FUSION.length-1);drawFusion()};
+$("fusionPrev").onclick=function(){fStep=Math.max(fStep-1,0);drawFusion()};
+$("fusionAuto").onclick=function(){if(fTimer){clearInterval(fTimer);fTimer=null;this.textContent="▶ Auto-play";return}
+ if(reduced){fStep=FUSION.length-1;drawFusion();return}
+ fStep=0;drawFusion();this.textContent="⏸ Stop";
+ var btn=this;fTimer=setInterval(function(){fStep++;
+  if(fStep>=FUSION.length){clearInterval(fTimer);fTimer=null;btn.textContent="▶ Auto-play";fStep=FUSION.length-1}
+  drawFusion()},2100);};
+drawFusion();
+/* 8 Time-distance-shielding */
+function tdsUpdate(){var t=+$("tdsTime").value,d=+$("tdsDist").value,sh=+$("tdsShield").value;
+ $("tdsTimeV").textContent=t;$("tdsDistV").textContent=d.toFixed(1);$("tdsShieldV").textContent=sh;
+ var dose=(t/10)*(1/(d*d))*Math.pow(0.5,sh)*100;
+ $("tdsBar").style.width=Math.max(1,Math.min(100,dose))+"%";
+ var verdict=dose>=100?"⚠️ High — shorten time, step back, add shielding":dose>=25?"Moderate — can you improve one of the three?":"✓ Low — good practice: brief, distant, shielded";
+ $("tdsOut").textContent="Relative dose ≈ "+(dose<1?dose.toFixed(2):Math.round(dose))+"% of the 10 min / 1 m / no-shielding reference — "+verdict;}
+["tdsTime","tdsDist","tdsShield"].forEach(function(id){$(id).oninput=tdsUpdate});tdsUpdate();
+})();
+</script>
+</body></html>
